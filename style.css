@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Caveat&display=swap');
+
+/* Fondo */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  font-family: 'Caveat', cursive;
+}
+
+.container {
+  text-align: center;
+  z-index: 2; /* carta por encima de los corazones */
+  position: relative;
+}
+
+/* Botón inicial */
+#mostrarCarta {
+  padding: 15px 30px;
+  background: #ff85b3;
+  border: none;
+  border-radius: 25px;
+  font-size: 20px;
+  cursor: pointer;
+  color: white;
+  font-family: 'Caveat', cursive;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#mostrarCarta:hover {
+  background: #ff4d94;
+  transform: scale(1.05);
+}
+
+/* === SOBRE === */
+.sobre {
+  display: none;
+  position: relative;
+  width: 335px;
+  height: 550px;
+  margin: 10px auto;
+  background: #ffb6c1;
+  border-radius: 10px;
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.25);
+  overflow: hidden;
+}
+
+.sobre::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 175px solid transparent;
+  border-right: 175px solid transparent;
+  border-bottom: 125px solid #ff85b3;
+  transition: transform 0.8s ease;
+  transform-origin: top;
+}
+
+.sobre.abierto::before {
+  transform: rotateX(180deg);
+}
+
+/* === Carta interna === */
+.carta {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-height: 200px;
+  background: rgb(236, 221, 221);
+  padding: 40px 25px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  transition: top 0.8s ease;
+  text-align: center;
+}
+
+.carta h2 {
+  color: #d880a2;
+  font-family: 'Parisienne', cursive;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.carta p {
+  color: #444;
+  font-size: 20px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+/* Botón cerrar */
+#cerrarCarta {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background: #ff85b3;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: 'Caveat', cursive;
+  transition: 0.3s;
+}
+
+#cerrarCarta:hover {
+  background: #e60073;
+  transform: scale(1.05);
+}
+
+.sobre.abierto .carta {
+  top: 0;
+}
+
+/* === Corazones flotantes (al fondo) === */
+.corazones {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0; /* detrás de todo */
+}
+
+.corazones span {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: flotar 4s linear infinite;
+  opacity: 0.8;
+}
+
+.corazones span:nth-child(1) { left: 20%; animation-delay: 0s; }
+.corazones span:nth-child(2) { left: 40%; animation-delay: 1s; }
+.corazones span:nth-child(3) { left: 60%; animation-delay: 2s; }
+.corazones span:nth-child(4) { left: 80%; animation-delay: 3s; }
+.corazones span:nth-child(5) { left: 50%; animation-delay: 1.5s; }
+
+@keyframes flotar {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-250px) scale(1.2); opacity: 0; }
+}
+
+/* === RESPONSIVO PARA CELULAR === */
+@media (max-width: 480px) {
+  .sobre {
+    width: 90%;
+    height: 200px;
+  }
+
+  .sobre::before {
+    border-left: 45% solid transparent;
+    border-right: 45% solid transparent;
+    border-bottom: 100px solid #ff85b3;
+  }
+
+  .carta {
+    padding: 25px 15px;
+  }
+
+  .carta h2 {
+    font-size: 24px;
+  }
+
+  .carta p {
+    font-size: 16px;
+  }
+
+  #mostrarCarta {
+    font-size: 18px;
+    padding: 12px 25px;
+  }
+
+  #cerrarCarta {
+    font-size: 14px;
+    padding: 8px 18px;
+  }
+}
